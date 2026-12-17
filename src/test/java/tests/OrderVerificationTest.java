@@ -26,6 +26,8 @@ public class OrderVerificationTest extends BaseTest {
 
         LoginPage loginPage = new LoginPage(page, base_url, username, password);
         OrderDetailsPage orderDetailsPage = loginPage.loginToApplication();
+        System.out.println("******Title of the page is****** : " + page.title());
+        assertThat(page).hasTitle("Alpaca - Dashboard");
 
         orderDetailsPage.enterOrderDetails(data.get("symbol"), data.get("quantity"), data.get("limitPrice"));
         assertThat(orderDetailsPage.orderConfirmation).isVisible();

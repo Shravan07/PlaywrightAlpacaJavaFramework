@@ -4,8 +4,6 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
-import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
-
 public class LoginPage {
     private final Page page;
     String base_url;
@@ -30,9 +28,6 @@ public class LoginPage {
 
     public OrderDetailsPage loginToApplication(){
         page.navigate(base_url);
-        System.out.println("Title of the page: " + page.title());
-        //assertThat(page).hasTitle("Alpaca – Crypto, Stock Trading API");
-        assertThat(page).hasTitle("Alpaca - Login");
 
         //Step1: Login
         username_edit.fill(username);
