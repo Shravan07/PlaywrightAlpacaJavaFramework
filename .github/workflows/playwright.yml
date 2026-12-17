@@ -64,4 +64,4 @@ jobs:
           TEST_TYPE: ${{ inputs.testType || 'Regression' }}
           BROWSER: ${{ inputs.browser || 'chrome' }}
           ENVIRONMENT: ${{ inputs.environment || 'qa' }}
-        run: mvn test -P"$TEST_TYPE" -Dbrowser="$BROWSER" -Denv="$ENVIRONMENT"
+        run: mvn clean test -P"$TEST_TYPE" -Dbrowser="$BROWSER" -Denv="$ENVIRONMENT"
