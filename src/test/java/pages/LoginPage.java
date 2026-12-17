@@ -30,8 +30,9 @@ public class LoginPage {
 
     public OrderDetailsPage loginToApplication(){
         page.navigate(base_url);
-        System.out.println(page.title());
-        assertThat(page).hasTitle("Alpaca – Crypto, Stock Trading API");
+        System.out.println("Title of the page: " + page.title());
+        //assertThat(page).hasTitle("Alpaca – Crypto, Stock Trading API");
+        assertThat(page).hasTitle("Alpaca - Login");
 
         //Step1: Login
         username_edit.fill(username);
