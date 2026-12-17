@@ -13,8 +13,20 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '25'
+          cache: maven
       - name: Build & Install
-        run: mvn -B install -D skipTests --no-transfer-progress
+        run: |
+          for attempt in 1 2 3; do
+            if mvn -B install -DskipTests --no-transfer-progress; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 15))
+              echo "Maven build failed (attempt $attempt); retrying in $delay seconds..."
+              sleep "$delay"
+            fi
+          done
+          exit 1
       - name: Ensure browsers are installed
         run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps"
       - name: Run tests

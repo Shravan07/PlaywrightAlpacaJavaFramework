@@ -56,7 +56,7 @@
 
     <profiles>
     <profile>
-        <id>RegressionTest</id>
+        <id>Regression</id>
         <build>
             <plugins>
                 <plugin>
