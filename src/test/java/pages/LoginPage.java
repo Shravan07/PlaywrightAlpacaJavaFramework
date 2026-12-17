@@ -33,6 +33,7 @@ public class LoginPage {
         username_edit.fill(username);
         password_edit.fill(password);
         signIn_button.click();
+        page.waitForURL("**/dashboard/**", new Page.WaitForURLOptions().setTimeout(10000));
 
         return new OrderDetailsPage(page);
 
