@@ -2,15 +2,15 @@
 
     {
       "symbol": "MSFT",
-      "quantity": "5.00",
-      "limitPrice": "319"
+      "quantity": "1.00",
+      "limitPrice": "333"
 
     },
 
     {
       "symbol": "MSFT",
-      "quantity": "9.00",
-      "limitPrice": "399"
+      "quantity": "7.00",
+      "limitPrice": "313"
     }
 
 
